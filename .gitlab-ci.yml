@@ -1,0 +1,29 @@
+stages:
+  - pull
+  - build
+  - deploy
+
+before_script:
+  - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+  - eval $(ssh-agent -s)
+  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+  - mkdir -p ~/.ssh
+  - echo "StrictHostKeyChecking no" >> ~/.ssh/config
+
+pull:
+  stage: pull
+  script:
+    - echo "Pulling latest code..."
+    - ssh stackops@61.28.226.178 -p 234 "cd /home/stackops/ptc-client && git pull"
+
+build:
+  stage: build
+  script:
+    - echo "Install dependencies and building the project..."
+    - ssh stackops@61.28.226.178 -p 234 'source ~/.nvm/nvm.sh && cd /home/stackops/ptc-client && yarn && yarn build'
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying to production..."
+    - ssh stackops@61.28.226.178 -p 234 'source ~/.nvm/nvm.sh && cd /home/stackops/ptc-client && pm2 reload 1'

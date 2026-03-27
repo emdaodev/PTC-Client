@@ -1,0 +1,6 @@
+.text-container .bullet-point::before {
+  content: "• ";
+  color: white;
+  font-size: 20px;
+  margin-right: 5px;
+}

@@ -1,0 +1,36 @@
+.slide-track {
+  width: calc(
+    980px * 3
+  ); /* 980px is the width of the slide - 3 is the half number of slides*/
+  animation: scroll 40s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-980px * 3));
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .slide-track {
+    width: calc(
+      353px * 3
+    ); /* 353px is the width of the slide - 3 is the half number of slides*/
+    animation: scroll 40s linear infinite;
+  }
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-353px * 3));
+    }
+  }
+}
+
+.slide-track:hover {
+  animation-play-state: paused;
+}

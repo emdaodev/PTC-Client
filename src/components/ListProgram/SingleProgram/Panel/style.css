@@ -1,0 +1,19 @@
+/* .text-containers h1::before {
+  content: "• ";
+  color: black;
+  font-size: 20px;
+  margin-right: 1px;
+} */
+.list-outside {
+  list-style-type: disc;
+  list-style-position: inside;
+}
+.main-pic {
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1);
+}
+
+.second-pic {
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1);
+}
